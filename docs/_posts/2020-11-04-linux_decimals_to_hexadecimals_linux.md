@@ -37,7 +37,7 @@ FF
 {% endhighlight %}
 
 You can play with the `obase` and `ibase` options.
-One important note: always set `ibase` before `obase`, otherwise `obase` will be interpreted in the new base.
+One important note: set `obase` before `ibase`. `bc` reads the `obase` value in the current input base, so after `ibase=16` the value `obase=10` means 16, not 10.
 For instance you can convert hexadecimal to decimal like this:
 {% highlight bash %}
 $ echo "ibase=16; AA;BB;CC;DD;EE;FF" | bc
@@ -48,6 +48,8 @@ $ echo "ibase=16; AA;BB;CC;DD;EE;FF" | bc
 238
 255
 {% endhighlight %}
+
+If you prefer a browser, this [decimal to hex converter](https://aarrange.com/decimal-to-hex) takes a whole list, one number per line, and shows the steps.
 
 If you want more fun, try this command by yourself:
 
